@@ -5,8 +5,9 @@ class MwtSessions < Formula
   homepage "https://github.com/MachinesWithThoughts/mwt-sessions"
   url "https://github.com/MachinesWithThoughts/mwt-sessions/releases/download/mwt-sessions_v00.00.06/mwt-sessions-v00.00.06.tar.gz"
   sha256 "1b05e0d182e12f48810974a7119accafd3096d53e9bd3b33f52dba314ffb289b"
+  revision 1
 
-  depends_on "python@3.14"
+  depends_on "python"
 
   resource "linkify-it-py" do
     url "https://files.pythonhosted.org/packages/45/98/7a1a5f31fd5c7ba93e963b168e244b8e3dd705b3d2a718e3c3307583bf57/linkify_it_py-2.2.0.tar.gz"
@@ -54,7 +55,7 @@ class MwtSessions < Formula
   end
 
   def install
-    venv = virtualenv_create(libexec, "python3.14", system_site_packages: false)
+    venv = virtualenv_create(libexec, "python3", system_site_packages: false)
     venv.pip_install resources
     libexec.install "mwt-sessions.py"
     (bin/"mwt-sessions").write_env_script libexec/"bin/python", [libexec/"mwt-sessions.py"], {}
@@ -65,7 +66,7 @@ class MwtSessions < Formula
     assert_match "mwt-sessions v#{version}", shell_output("#{bin}/mwt-sessions --version")
     assert_match "mwt-sessions v#{version}", shell_output("#{bin}/sessions --version")
     assert_equal "mwt-sessions", (bin/"sessions").readlink.to_s
-    system libexec/"bin/python", "-c", "from textual.app import App"
+    system libexec/"bin/python", "-c", "import sys; assert sys.version_info >= (3, 11); from textual.app import App"
     fixture = testpath/"fixtures"
     session = fixture/"cline/data/sessions/demo/demo.json"
     session.dirname.mkpath

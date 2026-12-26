@@ -65,8 +65,12 @@ sessions --list
 brew test machineswiththoughts/tap/mwt-sessions
 ```
 
-Homebrew installs Python 3.14 and checksum-pinned Python resources into the
-formula's own virtual environment. Neither uv nor a source checkout is required
+The application supports Python 3.11 or newer. The formula uses Homebrew's
+unversioned `python` dependency and `python3`, not a fixed minor release; an
+installed current Homebrew Python, including 3.15, is reused. Homebrew still
+manages its own dependency rather than accepting arbitrary external interpreters.
+Checksum-pinned Python resources are installed into the formula's own virtual
+environment. Neither uv nor a source checkout is required
 at runtime, and dependencies are not downloaded on first launch. Both
 `mwt-sessions` and the relative `sessions` symlink run the same application.
 Homebrew must not force-overwrite an existing `sessions` command.
