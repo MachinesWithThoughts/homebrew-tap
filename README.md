@@ -7,7 +7,7 @@ Public Homebrew formulae for Machines With Thoughts command-line tools. Each too
 | Formula | Version | Description |
 | --- | --- | --- |
 | [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
-| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.06 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
+| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.07 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
 
 ## Install
 
@@ -74,6 +74,9 @@ environment. Neither uv nor a source checkout is required
 at runtime, and dependencies are not downloaded on first launch. Both
 `mwt-sessions` and the relative `sessions` symlink run the same application.
 Homebrew must not force-overwrite an existing `sessions` command.
+
+In the session table, Ctrl+F/Ctrl+B page down/up and `<`/`>` select the first/last
+row. Existing arrow, hjkl, and PageUp/PageDown navigation remains available.
 
 The formula test checks both commands, imports Textual, and discovers a temporary
 Cline session with explicitly isolated stores for all providers. It does not
