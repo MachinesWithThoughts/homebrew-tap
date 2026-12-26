@@ -1,0 +1,83 @@
+# Machines With Thoughts Homebrew Tap
+
+Public Homebrew formulae for Machines With Thoughts command-line tools. Each tool has its own formula in `Formula/`; no separate tap repository is required.
+
+## Available Tools
+
+| Formula | Version | Description |
+| --- | --- | --- |
+| [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
+
+## Install
+
+Requires Homebrew on macOS or Linux. No private repository or application source checkout is needed.
+
+```sh
+brew tap MachinesWithThoughts/tap
+brew install --build-from-source machineswiththoughts/tap/mwt-jv
+```
+
+If your Homebrew version requires explicit third-party formula trust, review [the formula](Formula/mwt-jv.rb) and run this before installation:
+
+```sh
+brew trust --formula machineswiththoughts/tap/mwt-jv
+```
+
+The formula builds the [public v0.1.8 source tag](https://github.com/MachinesWithThoughts/mwt-jv/tree/mwt-jv_v0.1.8), checks its archive SHA-256, and uses the checked-in Cargo lockfile. Homebrew supplies Rust as a build dependency. No prebuilt bottles are provided.
+
+The repository is named `homebrew-tap`; Homebrew removes the `homebrew-` prefix when forming the tap name `MachinesWithThoughts/tap`.
+
+## Test the Installation
+
+```sh
+brew test machineswiththoughts/tap/mwt-jv
+"$(brew --prefix machineswiththoughts/tap/mwt-jv)/bin/mwt-jv" --version
+```
+
+For an interactive smoke test using packaged data without changing your normal configuration:
+
+```sh
+(
+  prefix="$(brew --prefix machineswiththoughts/tap/mwt-jv)"
+  smoke_dir="$(mktemp -d)" || exit
+  trap 'rm -rf -- "$smoke_dir"' EXIT
+  "$prefix/bin/mwt-jv" --config "$smoke_dir/configuration.json" --init-config &&
+    "$prefix/bin/mwt-jv" --config "$smoke_dir/configuration.json" \
+      "$prefix/share/mwt-jv/demo.json"
+)
+```
+
+Open your own document with `mwt-jv path/to/file.json`. See the [application README](https://github.com/MachinesWithThoughts/mwt-jv) for controls and configuration.
+
+Publishing the formula and passing metadata checks do not establish successful source installation or interactive behavior on every platform. Run the installation and tests on your target machine.
+
+## Existing Users of the App-Specific Tap
+
+The existing [homebrew-mwt-jv-tap](https://github.com/MachinesWithThoughts/homebrew-mwt-jv-tap) repository remains available and unchanged. Existing users do not need to uninstall or switch taps to keep their current installation working. Merely adding this new tap does not migrate an installed formula's origin.
+
+For testing, prefer a machine without an existing Homebrew `mwt-jv` installation. If you already installed it, inspect its origin first:
+
+```sh
+brew info --json=v2 mwt-jv
+```
+
+Both taps provide a formula named `mwt-jv`; they are not side-by-side installations. Do not force-overwrite an existing executable or uninstall a working installation just to add this tap. A deliberate migration should preserve `~/.config/mwt-jv/configuration.json` and verify the new installation before removing the old tap. No automatic migration is configured.
+
+Older configurations that select the removed `mwt` palette need an available theme such as `dracula` or `nord`; preserve the other configuration settings rather than deleting the file.
+
+## Future Updates
+
+For installations originating from this tap:
+
+```sh
+brew update
+brew upgrade machineswiththoughts/tap/mwt-jv
+```
+
+## Maintainer Checks
+
+Before publishing a formula update, run `brew style`, `brew audit --strict`, a source installation, and `brew test` against its fully qualified formula name. Keep source tags immutable and calculate checksums from the corresponding public archives. Keep the legacy tap operational during the transition. Do not commit credentials, machine references, or private development material.
+
+## License
+
+The tap is [MIT licensed](LICENSE). Each packaged tool retains its own license and attribution.
