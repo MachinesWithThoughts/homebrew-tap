@@ -3,8 +3,8 @@ class MwtSessions < Formula
 
   desc "Browse and resume saved AI coding sessions in the terminal"
   homepage "https://github.com/MachinesWithThoughts/mwt-sessions"
-  url "https://github.com/MachinesWithThoughts/mwt-sessions/releases/download/mwt-sessions_v00.00.08/mwt-sessions-v00.00.08.tar.gz"
-  sha256 "d876c4d4a8a6d5b7090e0e01d55f7a46d1d4106286fceea1298f5abc033b7c58"
+  url "https://github.com/MachinesWithThoughts/mwt-sessions/releases/download/mwt-sessions_v00.00.09/mwt-sessions-v00.00.09.tar.gz"
+  sha256 "7bddba715d01ba78f638bdde301b842edb80c90f5c799c89681fe6e088e01113"
 
   depends_on "python"
 

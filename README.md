@@ -7,7 +7,7 @@ Public Homebrew formulae for Machines With Thoughts command-line tools. Each too
 | Formula | Version | Description |
 | --- | --- | --- |
 | [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
-| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.08 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
+| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.09 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
 
 ## Install
 
@@ -60,8 +60,9 @@ no open-source license has been selected for mwt-sessions.
 
 ```sh
 brew install --build-from-source machineswiththoughts/tap/mwt-sessions
-mwt-sessions --version
-sessions --list
+sessions                  # interactive TUI browser
+sessions --list           # CLI plain-text listing
+sessions --version
 brew test machineswiththoughts/tap/mwt-sessions
 ```
 
@@ -78,7 +79,9 @@ Homebrew must not force-overwrite an existing `sessions` command.
 In the session table, Ctrl+F/Ctrl+B page down/up and `<`/`>` select the first/last
 row. Existing arrow, hjkl, and PageUp/PageDown navigation remains available.
 An Origin column shows CLI, Desktop, IDE, SDK, or Unknown when the provider
-records an explicit client marker; missing metadata is never guessed.
+records an explicit client marker; missing metadata is never guessed. Resuming
+a Desktop-origin Claude session uses `claude --desktop --resume <id>` to open it
+in Claude Desktop; CLI and unknown origins use terminal resume.
 
 The formula test checks both commands, imports Textual, and discovers a temporary
 Cline session with explicitly isolated stores for all providers. It does not
