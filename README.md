@@ -7,6 +7,7 @@ Public Homebrew formulae for Machines With Thoughts command-line tools. Each too
 | Formula | Version | Description |
 | --- | --- | --- |
 | [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
+| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.06 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
 
 ## Install
 
@@ -50,6 +51,30 @@ For an interactive smoke test using packaged data without changing your normal c
 Open your own document with `mwt-jv path/to/file.json`. See the [application README](https://github.com/MachinesWithThoughts/mwt-jv) for controls and configuration.
 
 Publishing the formula and passing metadata checks do not establish successful source installation or interactive behavior on every platform. Run the installation and tests on your target machine.
+
+## mwt-sessions
+
+Browse saved sessions across five coding tools and resume them with their
+installed CLIs. The tap's own MIT license does not license the application;
+no open-source license has been selected for mwt-sessions.
+
+```sh
+brew install --build-from-source machineswiththoughts/tap/mwt-sessions
+mwt-sessions --version
+sessions --list
+brew test machineswiththoughts/tap/mwt-sessions
+```
+
+Homebrew installs Python 3.14 and checksum-pinned Python resources into the
+formula's own virtual environment. Neither uv nor a source checkout is required
+at runtime, and dependencies are not downloaded on first launch. Both
+`mwt-sessions` and the relative `sessions` symlink run the same application.
+Homebrew must not force-overwrite an existing `sessions` command.
+
+The formula test checks both commands, imports Textual, and discovers a temporary
+Cline session with explicitly isolated stores for all providers. It does not
+read real session data. For controls and privacy cautions, see the
+[application README](https://github.com/MachinesWithThoughts/mwt-sessions).
 
 ## Existing Users of the App-Specific Tap
 
