@@ -7,7 +7,7 @@ Public Homebrew formulae for Machines With Thoughts command-line tools. Each too
 | Formula | Version | Description |
 | --- | --- | --- |
 | [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
-| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.10 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
+| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.11 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
 
 ## Install
 
