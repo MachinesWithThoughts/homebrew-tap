@@ -7,7 +7,7 @@ Public Homebrew formulae for Machines With Thoughts command-line tools. Each too
 | Formula | Version | Description |
 | --- | --- | --- |
 | [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
-| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.09 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
+| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.10 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
 
 ## Install
 
@@ -54,9 +54,9 @@ Publishing the formula and passing metadata checks do not establish successful s
 
 ## mwt-sessions
 
-Browse saved sessions across five coding tools and resume them with their
-installed CLIs. The tap's own MIT license does not license the application;
-no open-source license has been selected for mwt-sessions.
+Browse saved sessions across five coding tools and resume them in the
+terminal or, on macOS, in their desktop apps. mwt-sessions is MIT licensed from
+v00.00.10; earlier releases have no license.
 
 ```sh
 brew install --build-from-source machineswiththoughts/tap/mwt-sessions
@@ -79,9 +79,10 @@ Homebrew must not force-overwrite an existing `sessions` command.
 In the session table, Ctrl+F/Ctrl+B page down/up and `<`/`>` select the first/last
 row. Existing arrow, hjkl, and PageUp/PageDown navigation remains available.
 An Origin column shows CLI, Desktop, IDE, SDK, or Unknown when the provider
-records an explicit client marker; missing metadata is never guessed. Resuming
-a Desktop-origin Claude session uses `claude --desktop --resume <id>` to open it
-in Claude Desktop; CLI and unknown origins use terminal resume.
+records an explicit client marker; missing metadata is never guessed. When a
+session can open in both places, the resume dialog offers Desktop (`d`) or CLI (`c`),
+starting with the session's origin. On macOS, Desktop is available for Claude Code,
+Codex, and OpenCode; Cline opens its app without selecting the session.
 
 The formula test checks both commands, imports Textual, and discovers a temporary
 Cline session with explicitly isolated stores for all providers. It does not
