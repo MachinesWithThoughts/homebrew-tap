@@ -7,7 +7,7 @@ Public Homebrew formulae for Machines With Thoughts command-line tools. Each too
 | Formula | Version | Description |
 | --- | --- | --- |
 | [mwt-jv](Formula/mwt-jv.rb) | v0.1.8 | Interactive JSON terminal viewer with tree and table views |
-| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.13 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
+| [mwt-sessions](Formula/mwt-sessions.rb) | v00.00.14 | Browse and resume Codex, Claude Code, OpenCode, OMP, and Cline sessions |
 
 ## Install
 
@@ -87,6 +87,12 @@ Codex, and OpenCode; Cline opens its app without selecting the session.
 Use `sessions .` to resume the newest matching session in the current directory,
 just like `sessions --last`. Partial transcript reads no longer produce warnings;
 the read limits and malformed-data diagnostics remain in place.
+
+Version v00.00.14 recognizes Windows package-manager launchers and provides
+PowerShell COPY/SAVE commands for source-checkout users. Missing optional OpenCode
+tables no longer produce false schema warnings. Homebrew remains a macOS/Linux
+installation method; native Windows execution still requires validation. This
+release does not repair the separate Codex daemon installation/mount-point error.
 
 The formula test checks both commands, imports Textual, and discovers a temporary
 Cline session with explicitly isolated stores for all providers. It does not
